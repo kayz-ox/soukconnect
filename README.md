@@ -9,6 +9,8 @@ Projet fil rouge du module M114 · Développement web et génie logiciel (INNIA,
 |---|---|---|
 | AIT ARKONTE Mohamed | @kayz-ox | pilote |
 
+Le projet est réalisé individuellement. L'auteur assure le développement, les tests et la documentation.
+
 ## Installer le projet
 
 ```bash
