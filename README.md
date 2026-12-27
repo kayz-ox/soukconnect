@@ -338,6 +338,27 @@ du nouveau code de 95,35 %.
 
 ![Tableau de bord SonarQube du TP6](docs/sonarqube_tp6.png)
 
+### Analyse SonarQube Cloud du TP8
+
+La pull request #10 a validé les trois contrôles obligatoires
+de la branche principale.
+
+| Indicateur | Résultat |
+|---|---:|
+| Quality Gate | Passed |
+| Couverture du nouveau code | 97,77 % |
+| Nouvelles anomalies | 0 |
+| Anomalies acceptées | 0 |
+| Duplications | 0,0 % |
+| Security Hotspots | 0 |
+| GitHub Actions Python 3.12 | Réussi |
+| GitHub Actions Python 3.15 | Réussi |
+
+[Pull request du TP8](https://github.com/kayz-ox/soukconnect/pull/10)
+
+![Tableau de bord SonarQube du TP8](docs/sonarqube_tp8.png)
+
+
 ## Limites connues
 
 - Les données sont conservées en mémoire et réinitialisées au redémarrage.
