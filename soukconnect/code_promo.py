@@ -33,3 +33,14 @@ class CodePromo:
             raise CodePromoInvalide("Montant minimum non atteint")
 
         return arrondir(sous_total * self.pourcentage / 100)
+
+
+@dataclass(frozen=True)
+class RemiseCodePromo:
+    """Adapte un code promo à une politique de remise."""
+
+    code: CodePromo
+    aujourd_hui: date
+
+    def appliquer(self, montant: Decimal) -> Decimal:
+        return arrondir(montant - self.code.remise(montant, self.aujourd_hui))
