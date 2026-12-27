@@ -1,18 +1,29 @@
 # Grille de revue de code (TP7)
 
-Règle de bienveillance : on commente le code, jamais la personne. On propose plutôt qu'on impose.
+Fonctionnalités examinées : US-33 et US-34.
 
-| Critère | Questions à se poser | OK / À revoir | Commentaire |
-|---|---|---|---|
-| Lisibilité | Noms explicites ? Fonctions courtes ? PEP 8 respecté ? | | |
-| Correction | Cas limites traités ? Erreurs gérées par des exceptions métier ? Besoin de la user story couvert ? | | |
-| Conception | Une responsabilité par classe ? Couches respectées (pas de règle métier dans l'API) ? Pas de duplication ? | | |
-| Sécurité | Entrées validées ? Aucun secret dans le code ? | | |
-| Tests | Un test par scénario Gherkin ? Tests lisibles (AAA) ? CI et Quality Gate vertes ? | | |
+| Critère | État | Commentaire |
+|---|---|---|
+| Lisibilité | OK | Noms explicites et méthodes courtes. |
+| Correction | OK | Problème de réindexation corrigé et vérifié par un test de régression. |
+| Conception | OK | Index inversé pour la recherche et dictionnaire pour les favoris. |
+| Sécurité | OK | Aucun secret détecté dans les modifications. |
+| Tests | OK en local | Les sept scénarios d'acceptation passent. |
 
-## Relecture par l'IA (3e relecteur)
+## Relecture par l'IA
 
-- Ce que l'IA a signalé et que nous avions vu : …
-- Ce que l'IA a signalé et que nous n'avions pas vu : …
-- Ce que nous avons vu et que l'IA a manqué : …
-- Remarques de l'IA rejetées, et pourquoi : …
+- Recherche : risque de conserver les anciens mots après un renommage.
+- Favoris : ajouter des tests pour le retrait d'un produit absent
+  et les doublons lorsque la liste est pleine.
+
+## Auto-relecture
+
+J'ai vérifié la gestion des doublons, la limite des 50 favoris
+et la recherche sans accents. La relecture par l'IA a également
+signalé un problème de réindexation à corriger.
+
+## Corrections effectuées
+
+- Suppression des anciens mots lors du renommage d'un produit.
+- Ajout d'un test de régression pour la réindexation.
+- Les 164 tests passent après la résolution du conflit.

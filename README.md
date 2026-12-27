@@ -47,7 +47,7 @@ IA.md          journal d'utilisation de l'IA
 - [x] TP4 · Structures linéaires
 - [x] TP5 · Arbres et complexité
 - [x] TP6 · Tests et qualité
-- [ ] TP7 · Travail collaboratif
+- [x] TP7 · Travail collaboratif
 - [ ] TP8 · API web et volet IA
 
 ## TP6 - Tests et qualité du code
@@ -61,4 +61,5 @@ IA.md          journal d'utilisation de l'IA
 
 ## Fonctionnalités
 
+- US-34 · Liste de favoris (50 produits au plus)
 - US-33 · Recherche par mots-clés, sans accents ni majuscules
