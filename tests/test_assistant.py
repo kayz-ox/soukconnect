@@ -78,3 +78,11 @@ def test_sans_serveur_ollama_on_retombe_sur_la_reponse_extractive():
     passage = Passage("faq.md", "Livraison", "Livraison en 3 jours.")
     generateur = GenerateurOllama(url="http://127.0.0.1:9", delai_s=2)  # aucun serveur ici
     assert generateur.generer("Délai ?", [passage]) == "Livraison en 3 jours."
+
+
+def test_retour_tapis_precise_exception_sur_mesure(assistant):
+    reponse = assistant.repondre("Puis-je retourner un tapis ?")
+
+    assert "7 jours" in reponse.texte
+    assert "sur mesure" in reponse.texte.lower()
+    assert reponse.sources
