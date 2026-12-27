@@ -35,3 +35,6 @@ class TransitionInterdite(ErreurSoukConnect):
 
 class PaiementRefuse(ErreurSoukConnect):
     """Le moyen de paiement refuse la transaction."""
+
+class CodePromoInvalide(ErreurSoukConnect):
+    """Code promotionnel invalide ou expiré."""
