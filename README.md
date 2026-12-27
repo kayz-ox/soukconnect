@@ -58,3 +58,7 @@ IA.md          journal d'utilisation de l'IA
 - Quality Gate : Passed
 
 ![Tableau de bord SonarQube](docs/sonarqube_tp6.png)
+
+## Fonctionnalités
+
+- US-33 · Recherche par mots-clés, sans accents ni majuscules
