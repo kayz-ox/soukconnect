@@ -10,13 +10,23 @@ class IndexTexte:
     def __init__(self) -> None:
         self._index: dict[str, set[str]] = {}
         self._produits: dict[str, Produit] = {}
+        self._mots_par_sku: dict[str, set[str]] = {}
 
     def indexer(self, produit: Produit) -> None:
-        self._produits[produit.sku] = produit
+        sku = produit.sku
+        nouveaux_mots = set(mots_normalises(produit.nom)) - MOTS_VIDES
+        anciens_mots = self._mots_par_sku.get(sku, set())
 
-        for mot in mots_normalises(produit.nom):
-            if mot not in MOTS_VIDES:
-                self._index.setdefault(mot, set()).add(produit.sku)
+        for mot in anciens_mots - nouveaux_mots:
+            self._index[mot].discard(sku)
+            if not self._index[mot]:
+                del self._index[mot]
+
+        for mot in nouveaux_mots:
+            self._index.setdefault(mot, set()).add(sku)
+
+        self._produits[sku] = produit
+        self._mots_par_sku[sku] = nouveaux_mots
 
     def rechercher(self, requete: str) -> list[Produit]:
         mots = set(mots_normalises(requete)) - MOTS_VIDES
