@@ -4,6 +4,8 @@
 
 Vous disposez de 7 jours après la réception pour retourner un article qui ne vous convient pas. Il doit être renvoyé dans son emballage d'origine, non utilisé. Signalez le retour depuis la page « Mes commandes » avant de renvoyer le colis.
 
+Les tapis standards peuvent être retournés dans ces conditions. En revanche, les tapis sur mesure ne sont ni repris ni échangés.
+
 ## Articles qui ne peuvent pas être retournés
 
 Les produits sur mesure, comme un tapis tissé aux dimensions demandées, ne sont ni repris ni échangés. Les produits cosmétiques ouverts, comme une huile d'argan dont le flacon a été entamé, ne peuvent pas être retournés pour des raisons d'hygiène.
