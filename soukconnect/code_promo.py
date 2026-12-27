@@ -14,6 +14,7 @@ class CodePromo:
     code: str
     pourcentage: int
     expire_le: date | None = None
+    montant_minimum: Decimal = Decimal("0")
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "code", self.code.strip().upper())
@@ -27,5 +28,8 @@ class CodePromo:
     def remise(self, sous_total: Decimal, aujourd_hui: date) -> Decimal:
         if self.expire_le is not None and aujourd_hui > self.expire_le:
             raise CodePromoInvalide("Code promo expiré")
+
+        if sous_total < self.montant_minimum:
+            raise CodePromoInvalide("Montant minimum non atteint")
 
         return arrondir(sous_total * self.pourcentage / 100)
