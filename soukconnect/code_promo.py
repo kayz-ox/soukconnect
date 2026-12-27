@@ -5,8 +5,8 @@ from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal
 
-from soukconnect.outils import arrondir
 from soukconnect.exceptions import CodePromoInvalide
+from soukconnect.outils import arrondir
 
 
 @dataclass(frozen=True)
