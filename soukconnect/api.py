@@ -6,7 +6,7 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, FastAPI, Header, HTTPException, Query, Request
+from fastapi import APIRouter, Depends, FastAPI, Header, HTTPException, Query, Request, Response
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
@@ -147,10 +147,24 @@ def detail_commande(
     return CommandeDto.depuis(commande)
 
 
-# À vous : deux routes du back-office, sur le modèle des précédentes
-#   POST   /commandes/{numero}/expedition  → 200 et la commande ; 409 si elle n'est pas payée
-#   DELETE /commandes/{numero}             → 204 sans corps ; 409 si elle est déjà expédiée
-# Elles délèguent à etat.service_commande (expedier, annuler) : aucune règle métier ici.
+@routeur.post(
+    "/commandes/{numero}/expedition",
+    response_model=CommandeDto,
+    tags=["commandes"],
+)
+def expedier_commande(numero: str, etat: EtatInjecte):
+    commande = etat.service_commande.expedier(numero)
+    return CommandeDto.depuis(commande)
+
+
+@routeur.delete(
+    "/commandes/{numero}",
+    status_code=204,
+    tags=["commandes"],
+)
+def annuler_commande(numero: str, etat: EtatInjecte):
+    etat.service_commande.annuler(numero)
+    return Response(status_code=204)
 
 
 # --- Assistant IA ------------------------------------------------------------------------
