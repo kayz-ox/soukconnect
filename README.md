@@ -58,3 +58,7 @@ IA.md          journal d'utilisation de l'IA
 - Quality Gate : Passed
 
 ![Tableau de bord SonarQube](docs/sonarqube_tp6.png)
+
+## Fonctionnalités
+
+- US-34 · Liste de favoris (50 produits au plus)
